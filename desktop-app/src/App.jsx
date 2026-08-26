@@ -20,7 +20,7 @@ export default function App() {
   if (checkingAuth) return null;
 
   return loggedIn ? (
-    <Dashboard apiBaseUrl={apiBaseUrl} />
+    <Dashboard apiBaseUrl={apiBaseUrl} onLoggedOut={() => setLoggedIn(false)} />
   ) : (
     <Login
       onLoggedIn={async () => {

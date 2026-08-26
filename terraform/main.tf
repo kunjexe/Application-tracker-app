@@ -110,6 +110,7 @@ module "ecs" {
   vpc_id                  = module.vpc.vpc_id
   private_subnet_ids      = module.vpc.private_subnet_ids
   alb_security_group_id   = module.alb.security_group_id
+  security_group_id       = aws_security_group.ecs_tasks.id
   target_group_arn        = module.alb.target_group_arn
   container_image         = "${module.ecr.repository_url}:latest"
   allowed_hosts           = var.allowed_hosts

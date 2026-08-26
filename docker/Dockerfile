@@ -26,7 +26,9 @@ ENV PATH="/venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 
 COPY app/ /app/
 
-RUN mkdir -p /app/staticfiles && chown -R appuser:appuser /app
+RUN mkdir -p /app/staticfiles && \
+    DJANGO_SECRET_KEY=build-time-placeholder python manage.py collectstatic --noinput && \
+    chown -R appuser:appuser /app
 
 USER appuser
 
